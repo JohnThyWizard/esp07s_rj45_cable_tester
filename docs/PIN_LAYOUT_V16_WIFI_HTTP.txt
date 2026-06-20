@@ -1,0 +1,45 @@
+ESP07S RJ45 Cable Tester V16 — Home Wi-Fi HTTP / No ESP-NOW
+
+T568B RJ45 colors:
+1 white-orange
+2 orange
+3 white-green
+4 blue
+5 white-blue
+6 green
+7 white-brown
+8 brown
+
+ESP A / Master:
+Wire 1 / RJ45 1 / white-orange -> GPIO3 / RXD0
+Wire 2 / RJ45 2 / orange       -> GPIO4
+Wire 3 / RJ45 3 / white-green  -> GPIO5
+Wire 4 / RJ45 4 / blue         -> GPIO12
+Wire 5 / RJ45 5 / white-blue   -> GPIO13
+Wire 6 / RJ45 6 / green        -> GPIO14
+Wire 7 / RJ45 7 / white-brown  -> GPIO0
+Wire 8 / RJ45 8 / brown        -> GPIO2
+
+ESP B / Slave:
+Wire 1 / RJ45 1 / white-orange -> GPIO4
+Wire 2 / RJ45 2 / orange       -> GPIO5
+Wire 3 / RJ45 3 / white-green  -> GPIO12
+Wire 4 / RJ45 4 / blue         -> GPIO13
+Wire 5 / RJ45 5 / white-blue   -> GPIO14
+Wire 6 / RJ45 6 / green        -> GPIO3 / RXD0
+Wire 7 / RJ45 7 / white-brown  -> GPIO0
+Wire 8 / RJ45 8 / brown        -> GPIO2
+
+ESP A AP: ETH_TESTER / 12345678 / 192.168.4.1
+ESP B AP: ETH_TESTER_B / 12345678 / 192.168.5.1
+Firmware update: /update, admin / rj45ota
+
+V16 notes:
+- ESP-NOW removed. A talks to B by HTTP over home Wi-Fi.
+- ESP A GUI restored close to old RJ45 visual interface.
+- A main page has manual B IP/host field.
+- B sends UDP beacon to 255.255.255.255 and directed subnet broadcast.
+
+
+V16 note:
+ESP A GUI uses async /api/teststart + /api/teststatus so the browser does not wait on one long blocking request. ESP B firmware/protocol is unchanged from V15.
